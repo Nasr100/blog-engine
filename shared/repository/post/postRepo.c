@@ -7,10 +7,10 @@
 
 postRepo* create_post_repo(database* database){
     if(database == NULL)return NULL;
-    postRepo* postRepo = malloc(sizeof(postRepo));
-    if(postRepo==NULL) return NULL;
-    postRepo->database = database;
-    return postRepo;
+    postRepo* postRepository = malloc(sizeof(postRepository));
+    if(postRepository==NULL) return NULL;
+    postRepository->database = database;
+    return postRepository;
 }
 
 post* insert_post(postRepo* postRepo,post* new_post){
@@ -115,33 +115,61 @@ dynamic_array* select_allPosts_preview(postRepo* postRepo){
     return posts_array;
 }
 
-post* select_PostById(postRepo* postRepo,int post_id){
-    sqlite3_stmt *res;
-    post* p = NULL;
-    char* sql = "SELECT posts.post_id,posts.title,posts.slug,posts.path,posts.author,posts.date,posts.likes,posts.views,users.user_id,users.username,users.is_admin FROM posts INNER JOIN users ON  users.user_id = posts.FK_posts_users where posts.post_id = ? AND posts.status=\"publish\" AND posts.is_deleted = 0 AND users.is_deleted=0 ORDER BY posts.date DESC;";
-    int rc = sqlite3_prepare_v2(postRepo->database->db, sql, -1, &res, 0);
-    if (rc != SQLITE_OK){
-        fprintf(stderr, "Failed to prepare statement: %s\n", sqlite3_errmsg(postRepo->database->db));
+post* select_PostById(postRepo* repo, int post_id) {
+    if (post_id <= 0) return NULL;
+
+
+    const char *sql =
+        "SELECT p.post_id, p.title, p.slug, p.path, p.author, p.date, "
+        "       p.likes, p.views, "
+        "       u.user_id, u.username, u.is_admin "
+        "FROM posts p "
+        "INNER JOIN users u ON u.user_id = p.FK_posts_users "
+        "WHERE p.post_id = ? "
+        "  AND p.status = 'publish' "
+        "  AND p.is_deleted = 0 "
+        "  AND u.is_deleted = 0";
+
+    sqlite3_stmt *res = NULL;
+    post *p = NULL;
+
+    int rc = sqlite3_prepare_v2(repo->database->db, sql, -1, &res, NULL);
+    if (rc != SQLITE_OK) {
+        fprintf(stderr, "prepare failed: %s\n",
+                sqlite3_errmsg(repo->database->db));
         return NULL;
     }
-    sqlite3_bind_int(res, 1,post_id);	
-    if(sqlite3_step(res)== SQLITE_ROW){
-            int post_id = sqlite3_column_int(res, 0);
-	        const unsigned char *title = sqlite3_column_text(res, 1);
-	        const unsigned char *slug = sqlite3_column_text(res, 2);
-	        const unsigned char *path = sqlite3_column_text(res, 3);
-	        const unsigned char *author = sqlite3_column_text(res, 4);
-	        const unsigned char *date = sqlite3_column_text(res, 5);
-	        int likes = sqlite3_column_int(res, 6);
-	        int views = sqlite3_column_int(res, 7);
 
-	        int user_id = sqlite3_column_int(res, 8);
-	        const unsigned char *username = sqlite3_column_text(res, 9);
-            int is_admin = sqlite3_column_int(res, 10);
+    sqlite3_bind_int(res, 1, post_id);
 
-            user* u = create_user(user_id,NULL,NULL,NULL,NULL,username,-1,' ',0,is_admin);
-            p = create_post(post_id,title,slug,path,author,date,"publish",likes,views,0,user_id,u,NULL);
+    rc = sqlite3_step(res);
+    if (rc == SQLITE_ROW) {
+        int   db_id   = sqlite3_column_int(res, 0);
+        const char *title    = (const char *)sqlite3_column_text(res, 1);
+        const char *slug     = (const char *)sqlite3_column_text(res, 2);
+        const char *path     = (const char *)sqlite3_column_text(res, 3);
+        const char *author   = (const char *)sqlite3_column_text(res, 4);
+        const char *date     = (const char *)sqlite3_column_text(res, 5);
+        int   likes   = sqlite3_column_int(res, 6);
+        int   views   = sqlite3_column_int(res, 7);
+        int   user_id = sqlite3_column_int(res, 8);
+        const char *username = (const char *)sqlite3_column_text(res, 9);
+        int   is_admin = sqlite3_column_int(res, 10);
+
+        user *u = create_user(user_id, NULL, NULL, NULL, NULL,
+                              username, -1, ' ', 0, is_admin);
+
+        p = create_post(db_id, title, slug, path,
+                        author ? author : "",
+                        date   ? date   : "",
+                        "publish", likes, views, 0,
+                        user_id, u, NULL);
+    } else if (rc != SQLITE_DONE) {
+        fprintf(stderr, "step failed: %s\n",
+                sqlite3_errmsg(repo->database->db));
     }
+
+    sqlite3_finalize(res);  
     return p;
 }
 

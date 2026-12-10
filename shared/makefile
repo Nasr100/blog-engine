@@ -1,6 +1,6 @@
 # Makefile for shared components - ORGANIZED FOLDERS
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -D_POSIX_C_SOURCE=200809L -I. -Iconfig -Idb -Ilibs -Ilogger -Irepository/post -Irepository/tag -Irepository/user -Irepository/post_tag -Iutils/hashmap -Iutils/stack -Iutils/dynamic_array -Iutils
+CFLAGS =  -Wall -Wextra -std=c99 -D_POSIX_C_SOURCE=200809L -I. -Iconfig -Idb -Ilibs -Ilogger -Irepository/post -Irepository/tag -Irepository/user -Irepository/post_tag -Iutils/hashmap -Iutils/stack -Iutils/dynamic_array -Iutils 
 AR = ar
 ARFLAGS = rcs
 

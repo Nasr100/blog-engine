@@ -1,7 +1,7 @@
 # Makefile for Blog Engine - UPDATED FOR ORGANIZED SHARED LIBS
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -D_POSIX_C_SOURCE=200809L -I. -Iinclude -I../shared -I../shared/config -I../shared/db -I../shared/libs -I../shared/logger -I../shared/utils -I../shared/utils/hashmap -I../shared/utils/stack -I../shared/utils/dynamic_array -I../shared/repository -I../shared/repository/post -I../shared/repository/tag -I../shared/repository/user -I../shared/repository/post_tag -Idto -Iservice/post -Iservice/tag -Iservice/user
-LDFLAGS = -L../shared/lib
+CFLAGS = -fsanitize=address -fno-omit-frame-pointer -g -Wall -Wextra -std=c99 -D_POSIX_C_SOURCE=200809L -I. -Iinclude -I../shared -I../shared/config -I../shared/db -I../shared/libs -I../shared/logger -I../shared/utils -I../shared/utils/hashmap -I../shared/utils/stack -I../shared/utils/dynamic_array -I../shared/repository -I../shared/repository/post -I../shared/repository/tag -I../shared/repository/user -I../shared/repository/post_tag -Idto -Iservice/post -Iservice/tag -Iservice/user
+LDFLAGS = -L../shared/lib -fsanitize=address
 LIBS = -lmodel -lrepo -lutils -llogger -lcore -ldb -lconfig -lpthread -ldl
 
 # Source directories

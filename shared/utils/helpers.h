@@ -13,10 +13,8 @@ typedef struct repsonseMsg{
 
 // repsonseMsg* create_success_response(void* data,int code_status);
 repsonseMsg* create_response(int success, char* messages, int code_status,void* data);
-repsonseMsg* create_multiError_response(char* msgType, dynamic_array* messages, int code_status);
+repsonseMsg* create_multiError_response(int success, dynamic_array* messages, int code_status);
 void destroy_responseMsg(repsonseMsg* res);
-
-
 char* my_strdup(char* str);
 char* slug_converter(const char* title);
 char* read_until(int socket, const char* delimiter);

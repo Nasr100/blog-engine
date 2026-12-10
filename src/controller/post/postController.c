@@ -7,31 +7,62 @@
 #include "../../include/post_serializer.h"
 #include "../../include/response_builder.h"
 #include "../../include/request_parser.h"
+#include "../../include/responseMsg_serialization.h" 
+#include "../../../shared/utils/file_utils.h"
 
 int get_postbyId_json(int socket, http_message* message,AppContext* ctx){
+    puts("===================================ENTERING POST BY ID CONTROLLER===================================");
+    cJSON* responseMsgJson;
+    repsonseMsg* rm;
+    char* jsonString ;
     char* str_id = get_last_uri(message->request->request_uri);
     int id = atoi(str_id);
     if(id == 0){
-        char* err = "{\"error\":\"post id needs to be an integer\"}";
-        send_response(400,JSON,strlen(err),socket,err);
+        char* err = "post id needs to be an integer";
+        rm = create_response(0,err,400,NULL);
+
+        //serialisation
+        responseMsgJson = responseMsg_to_json(rm->success,rm->msg);
+        jsonString = responseMsgCjson_to_string(responseMsgJson);
+        //sending response
+        send_response(rm->code_status,JSON,strlen(jsonString),socket,jsonString);
+        //destroying
+         destroy_responseMsg(rm);
+         cJSON_Delete(responseMsgJson);
+         free(jsonString);
         return -1;
     }
-    repsonseMsg* rm = postService_get_postById(ctx->postService,id);
-    post* p = (post*)rm->data;
+    rm = postService_get_postById(ctx->postService,id);
+    post* p = (post*)rm->data;//casting data to post object
     if(p == NULL){
-        // char* err = "{\"error\":\"post id needs to be an integer\"}";
-        send_response(404,JSON,strlen(err),socket,err);
+        responseMsgJson = responseMsg_to_json(rm->success,rm->msg);
+        jsonString = responseMsgCjson_to_string(responseMsgJson);
+        send_response(rm->code_status,JSON,strlen(jsonString),socket,jsonString);
+        destroy_responseMsg(rm);
+         cJSON_Delete(responseMsgJson);
+         free(jsonString);
         return -1;
     }
-    cJSON* post_json = post_to_json((post*)rm->data);
-    char* json_str = cJSON_Print(post_json);
-    // send_json_response(socket, json_str, 200);
-    free(json_str);
-    cJSON_Delete(post_json);
+    //getting the blog from the path
+    size_t fileSize;
+    char* blogText = read_file(p->path,&fileSize);
+
+    //creating JSON object
+    cJSON* post_json = post_to_json((post*)rm->data,blogText);
+    responseMsgJson = responseMsg_to_json(rm->success,rm->msg);
+    cJSON_AddItemToObject(responseMsgJson,"data",post_json);
+    jsonString = cJSON_Print(responseMsgJson);
+    send_response(rm->code_status,JSON,strlen(jsonString),socket, jsonString);
+    free(jsonString);
+    cJSON_Delete(responseMsgJson);
     destroy_post((post*)rm->data);
     destroy_responseMsg(rm);
+
+    //free the blogText
+    free(blogText);
     return 0;
 }
+
 // int get_postbyId_html(int socket,http_message* message,AppContext* ctx){
 //      char* str_id = get_last_uri(message->request->request_uri);
 //     int id = atoi(str_id);

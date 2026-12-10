@@ -22,8 +22,6 @@ void postService_destroy(postService** ps_ptr){
     
     postService* ps = *ps_ptr;
     
-    // JUST SET TO NULL - DON'T FREE THE REPOSITORIES!
-    // They are shared with other services and managed by AppContext
     ps->postRepo = NULL;
     ps->tagRepo = NULL;
     ps->post_tagRepo = NULL;
@@ -33,54 +31,54 @@ void postService_destroy(postService** ps_ptr){
 }
 
 
-repsonseMsg* postService_add_post(postService* postService,postCreateDto* new_post){
-    if(postService == NULL) return NULL;
-    dynamic_array* err_msgs = dynamic_array_create();
-    char err[100];
-    for(int i=0;i<new_post->count_tags;i++){
-        tag* t = select_tagById(postService->tagRepo,new_post->tags_id[i]);
-        if(t == NULL){
-            sprintf(err,"tag with the id : %d not found",new_post->tags_id[i]);
-            dynamic_array_push_str(err_msgs,err);
-        }
-    }
-    if(err_msgs->count>0){
-        return create_multiError_response("err",err_msgs,400);
-    }
-    post* postEntity = create_post(-1,new_post->title,new_post->slug,new_post->body,new_post->author,new_post->date,new_post->status,0,0,0,new_post->user_id,NULL,NULL);
+// repsonseMsg* postService_add_post(postService* postService,postCreateDto* new_post){
+//     if(postService == NULL) return NULL;
+//     dynamic_array* err_msgs = dynamic_array_create();
+//     char err[100];
+//     for(int i=0;i<new_post->count_tags;i++){
+//         tag* t = select_tagById(postService->tagRepo,new_post->tags_id[i]);
+//         if(t == NULL){
+//             sprintf(err,"tag with the id : %d not found",new_post->tags_id[i]);
+//             dynamic_array_push_str(err_msgs,err);
+//         }
+//     }
+//     if(err_msgs->count>0){
+//         return create_multiError_response("err",err_msgs,400);
+//     }
+//     post* postEntity = create_post(-1,new_post->title,new_post->slug,new_post->body,new_post->author,new_post->date,new_post->status,0,0,0,new_post->user_id,NULL,NULL);
 
-    database_begin_transaction(postService->postRepo->database);
-    post* p = insert_post(postService->postRepo,postEntity);
-    if(p!=NULL){
-        for(int i=0;i<new_post->count_tags;i++){
-        tag* t = select_tagById(postService->tagRepo,new_post->tags_id[i]);
-        dynamic_array_push_elem(p->tags,t);
-    }
-    database_commit(postService->postRepo->database);
-        return create_response(1,"",p,201);
-    }
-    return create_error_response("err","post not added succefully",500);
-}
+//     database_begin_transaction(postService->postRepo->database);
+//     post* p = insert_post(postService->postRepo,postEntity);
+//     if(p!=NULL){
+//         for(int i=0;i<new_post->count_tags;i++){
+//         tag* t = select_tagById(postService->tagRepo,new_post->tags_id[i]);
+//         dynamic_array_push_elem(p->tags,t);
+//     }
+//     database_commit(postService->postRepo->database);
+//         return create_response(1,"",p,201);
+//     }
+//     return create_error_response("err","post not added succefully",500);
+// }
 
-repsonseMsg* postService_delete_post(postService* postService,int post_id){
-    if(postService == NULL) return NULL;
-    post* p = select_PostById(postService->postRepo,post_id);
-    if(p!=NULL){
-        if(remove_post(postService->postRepo,post_id) ==-1){
-            return create_response(0,"failed to delete post",500,NULL);
-        }
-        return create_esponse(1," post deleted succefully",203,NULL);
-    }
-    return create_response(0,"post not found",400,NULL);
-}
+// repsonseMsg* postService_delete_post(postService* postService,int post_id){
+//     if(postService == NULL) return NULL;
+//     post* p = select_PostById(postService->postRepo,post_id);
+//     if(p!=NULL){
+//         if(remove_post(postService->postRepo,post_id) ==-1){
+//             return create_response(0,"failed to delete post",500,NULL);
+//         }
+//         return create_esponse(1," post deleted succefully",203,NULL);
+//     }
+//     return create_response(0,"post not found",400,NULL);
+// }
 
 repsonseMsg* postService_get_postById(postService* postService,int post_id){
     if(postService == NULL) return NULL;
     post* p = select_PostById(postService->postRepo,post_id);
     if(p==NULL){
-        return create_response(0,"Post not found",500,NULL);
+        return create_response(0,"Post not found NIGGA",404,NULL);
     };
-    p->tags = get_post_tags(postService->tagRepo,post_id);
+    p->tags = get_post_tags(postService->tagRepo,p->slug);
    
     return create_response(1,"post retrieved succefully",200,p);
 }

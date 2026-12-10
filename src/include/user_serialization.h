@@ -1,9 +1,9 @@
 #ifndef USER_SERIALIZER_H
 #define USER_SERIALIZER_H
 
-#include "../../shared/libs/cJSON.h"
 #include "../../shared/repository/user/user.h"
 #include "../../shared/utils/dynamic_array/dynamic_array.h"
+#include "../../shared/libs/cJSON.h"
 
 cJSON* user_to_json(user* user);
 cJSON* user_to_json_public(user* user); // Without sensitive data

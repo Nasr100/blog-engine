@@ -7,7 +7,7 @@
 #include "../../shared/utils/dynamic_array/dynamic_array.h"
 
 // Post to JSON
-cJSON* post_to_json(post* post);
+cJSON* post_to_json(post* post,char* blogText);
 cJSON* post_to_json_basic(post* post); // Without user/tags for lists
 
 // JSON to Post  

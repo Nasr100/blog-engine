@@ -1,6 +1,9 @@
-#include "../../include/user_serialization.h"
+#include "../include/user_serialization.h"
 #include <stdlib.h>  // for malloc, free
 #include <string.h>
+#include "../../shared/libs/cJSON.h"
+#include "../../shared/repository/user/user.h"
+#include "../../shared/utils/dynamic_array/dynamic_array.h"
 
 
 // User serialization

@@ -508,3 +508,115 @@
 [01-10-2026 21:38:26] INFO : socket 6 : http message parsed successfully!
 [01-10-2026 21:38:40] INFO : socket 6 : http message parsed successfully!
 [01-10-2026 21:38:40] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 00:56:04] INFO : App context initialized successfully!
+[02-11-2026 00:56:04] INFO : BINDING SUCCEED
+[02-11-2026 00:56:04] INFO : SERVER LISTENING ON PORT 8081
+[02-11-2026 00:56:16] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 00:56:16] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 00:56:51] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 00:59:33] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 00:59:36] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 00:59:36] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:00:20] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:00:20] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:00:26] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:00:26] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:00:40] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:00:40] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:07:00] INFO : App context initialized successfully!
+[02-11-2026 01:07:00] INFO : BINDING SUCCEED
+[02-11-2026 01:07:00] INFO : SERVER LISTENING ON PORT 8081
+[02-11-2026 01:07:05] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:07:05] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:07:37] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:07:37] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:08:22] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:08:22] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:09:34] INFO : App context initialized successfully!
+[02-11-2026 01:09:34] INFO : BINDING SUCCEED
+[02-11-2026 01:09:34] INFO : SERVER LISTENING ON PORT 8081
+[02-11-2026 01:09:38] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:09:38] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:09:56] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:09:56] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:11:32] INFO : App context initialized successfully!
+[02-11-2026 01:11:32] INFO : BINDING SUCCEED
+[02-11-2026 01:11:32] INFO : SERVER LISTENING ON PORT 8081
+[02-11-2026 01:11:35] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:11:35] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:22:25] INFO : App context initialized successfully!
+[02-11-2026 01:22:25] INFO : BINDING SUCCEED
+[02-11-2026 01:22:25] INFO : SERVER LISTENING ON PORT 8081
+[02-11-2026 01:22:30] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:22:30] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:22:35] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:22:35] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:25:28] INFO : App context initialized successfully!
+[02-11-2026 01:25:28] INFO : BINDING SUCCEED
+[02-11-2026 01:25:28] INFO : SERVER LISTENING ON PORT 8081
+[02-11-2026 01:25:32] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:25:32] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:26:36] INFO : App context initialized successfully!
+[02-11-2026 01:26:36] INFO : BINDING SUCCEED
+[02-11-2026 01:26:36] INFO : SERVER LISTENING ON PORT 8081
+[02-11-2026 01:26:41] INFO : socket 6 : http message parsed successfully!
+[02-11-2026 01:26:41] INFO : socket 6 : http message parsed successfully!
+[07-11-2026 23:51:28] INFO : App context initialized successfully!
+[07-11-2026 23:51:28] INFO : BINDING SUCCEED
+[07-11-2026 23:51:28] INFO : SERVER LISTENING ON PORT 8081
+[07-11-2026 23:51:35] INFO : socket 6 : http message parsed successfully!
+[07-11-2026 23:51:35] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 00:02:56] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 00:03:14] INFO : App context initialized successfully!
+[08-11-2026 00:03:14] INFO : BINDING SUCCEED
+[08-11-2026 00:03:14] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 00:03:17] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 00:04:05] INFO : App context initialized successfully!
+[08-11-2026 00:04:05] INFO : BINDING SUCCEED
+[08-11-2026 00:04:05] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 00:04:10] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 00:07:06] INFO : App context initialized successfully!
+[08-11-2026 00:07:06] INFO : BINDING SUCCEED
+[08-11-2026 00:07:06] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 00:07:10] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 00:20:08] INFO : App context initialized successfully!
+[08-11-2026 00:20:08] INFO : BINDING SUCCEED
+[08-11-2026 00:20:08] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 00:20:12] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:13:22] INFO : App context initialized successfully!
+[08-11-2026 01:13:22] INFO : BINDING SUCCEED
+[08-11-2026 01:13:22] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 01:13:26] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:18:47] INFO : App context initialized successfully!
+[08-11-2026 01:18:47] INFO : BINDING SUCCEED
+[08-11-2026 01:18:47] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 01:18:51] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:26:49] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:37:06] INFO : App context initialized successfully!
+[08-11-2026 01:37:06] INFO : BINDING SUCCEED
+[08-11-2026 01:37:06] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 01:37:13] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:37:35] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:47:07] INFO : App context initialized successfully!
+[08-11-2026 01:47:07] INFO : BINDING SUCCEED
+[08-11-2026 01:47:07] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 01:47:10] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:47:14] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:53:40] INFO : App context initialized successfully!
+[08-11-2026 01:53:40] INFO : BINDING SUCCEED
+[08-11-2026 01:53:40] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 01:53:47] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:53:57] INFO : socket 6 : http message parsed successfully!
+[08-11-2026 01:55:28] INFO : App context initialized successfully!
+[08-11-2026 01:55:28] INFO : BINDING SUCCEED
+[08-11-2026 01:55:28] INFO : SERVER LISTENING ON PORT 8081
+[08-11-2026 01:55:32] INFO : socket 6 : http message parsed successfully!
+[02-12-2026 20:46:49] INFO : App context initialized successfully!
+[02-12-2026 20:46:49] INFO : BINDING SUCCEED
+[02-12-2026 20:46:49] INFO : SERVER LISTENING ON PORT 8081
+[02-12-2026 20:46:59] INFO : socket 6 : http message parsed successfully!
+[02-12-2026 20:46:59] INFO : socket 6 : http message parsed successfully!
+[02-12-2026 21:18:12] INFO : App context initialized successfully!
+[02-12-2026 21:18:12] INFO : BINDING SUCCEED
+[02-12-2026 21:18:12] INFO : SERVER LISTENING ON PORT 8081
+[02-12-2026 21:18:16] INFO : socket 6 : http message parsed successfully!

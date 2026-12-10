@@ -2,8 +2,10 @@
 #include <stdlib.h>  // for malloc, free
 #include <string.h>
 #include "../include/post_serializer.h"
+#include "../include/user_serialization.h"
 
-cJSON* post_to_json(post* post) {
+
+cJSON* post_to_json(post* post,char* blogText) {
     cJSON* json = cJSON_CreateObject();
     cJSON_AddNumberToObject(json, "id", post->post_id);
     cJSON_AddStringToObject(json, "title", post->title);
@@ -14,13 +16,13 @@ cJSON* post_to_json(post* post) {
     cJSON_AddStringToObject(json, "status", post->status);
     cJSON_AddNumberToObject(json, "likes", post->likes);
     cJSON_AddNumberToObject(json, "views", post->views);
+    cJSON_AddStringToObject(json, "markdown", blogText);
     
     // Add user if available
     if (post->user){
-        cJSON* user_json = cJSON_CreateObject();
-        cJSON_AddNumberToObject(user_json, "id", post->user->user_id);
-        cJSON_AddStringToObject(user_json, "username", post->user->username);
-        cJSON_AddItemToObject(json, "user", user_json);
+        cJSON* userCjon = user_to_json(post->user);
+        cJSON_AddItemToObject(json,"user",userCjon);//need to change this so qge qnd sexe dont show with JSON
+      
     } else {
         cJSON_AddNumberToObject(json, "user_id", post->user_id);
     }

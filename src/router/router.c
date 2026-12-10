@@ -153,9 +153,9 @@ void add_static_route(router* router,char* method,char* uri,route_handler_t hand
 void routes_init(router* router){
     puts("adding dynamic routes");
     add_dynamic_route(router,"GET","^/api/posts/([^/]+)",&get_postbyId_json); // /api/posts/id
-    add_dynamic_route(router,"GET","^/posts/([^/]+)",&get_postbyId_html);
+    // add_dynamic_route(router,"GET","^/posts/([^/]+)",&get_postbyId_html);
     puts("adding static routes");
-    add_static_route(router,"GET","/api/posts",&postController_get_AllpostsPreview); // /api/posts
+    // add_static_route(router,"GET","/api/posts",&postController_get_AllpostsPreview); // /api/posts
     add_static_route(router,"GET","/home",&render_home_page); ///home
     puts("routes added");
     }

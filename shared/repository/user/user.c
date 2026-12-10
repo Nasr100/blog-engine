@@ -5,20 +5,20 @@
 #include "../../utils/helpers.h"
 // #include <openssl/evp.h>
 
-user* create_user(int id,char* email,char*firstname,char* lastname,char* password,char* username,int age,char sex,int is_deleted,int is_admin){
-    user* user = malloc(sizeof(user));
-    if(user==NULL)return NULL;
-    user->email = my_strdup(email);
-    user->password= my_strdup(password);
-    user->firstname= my_strdup(firstname);
-    user->lastname= my_strdup(lastname);
-    user->sex = sex;
-    user->username = my_strdup(username);
-    user->age = age;
-    user->user_id = id;
-    user->is_deleted = is_deleted;
-    user->is_admin = is_admin;
-    return user;
+user* create_user(int id,char* email,char*firstname,char* lastname,char* password,char* username,int age,char* sex,int is_deleted,int is_admin){
+    user* u= malloc(sizeof(user));
+    if(u==NULL)return NULL;
+    u->email = my_strdup(email);
+    u->password= my_strdup(password);
+    u->firstname= my_strdup(firstname);
+    u->lastname= my_strdup(lastname);
+    u->sex = sex[0];
+    u->username = my_strdup(username);
+    u->age = age;
+    u->user_id = id;
+    u->is_deleted = is_deleted;
+    u->is_admin = is_admin;
+    return u;
 }
 
 void destroy_user(user* user){

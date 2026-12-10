@@ -18,10 +18,10 @@ repsonseMsg* tagService_add_tag(tagService* tagService,tagCreateDto* new_tag){
     if(t == NULL){
         tag* ntag = create_tag(-1,new_tag->name,0);
         ntag = insert_tag(tagService->tagRepo,ntag);
-        return create_success_response(ntag,201);
+        return create_response(1,"Tag created successfully",201,t);
     }
     destroy_tag(t);
-    return create_error_response("err","tag alredy exists",400);
+    return create_response(0,"tag already exists",400,400);
 }
 
 void tagService_destroy(tagService** ts_ptr){
