@@ -240,6 +240,4 @@ This project is developed for educational purposes and is not intended for produ
 
 **Nasrallah**
 
-Computer Science Student | Backend Development | C Programming
-
 GitHub: [@Nasr100](https://github.com/Nasr100)
